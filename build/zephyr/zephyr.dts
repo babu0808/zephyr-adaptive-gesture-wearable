@@ -1,0 +1,304 @@
+/dts-v1/;
+
+/* node '/' defined in zephyr/dts/common/skeleton.dtsi:9 */
+/ {
+	#address-cells = < 0x1 >;         /* in zephyr/dts/common/skeleton.dtsi:10 */
+	#size-cells = < 0x1 >;            /* in zephyr/dts/common/skeleton.dtsi:11 */
+	compatible = "qemu,x86_emulator"; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:28 */
+	model = "QEMU X86 emulator";      /* in zephyr/boards/qemu/common/qemu_x86.dtsi:29 */
+
+	/* node '/chosen' defined in zephyr/dts/common/skeleton.dtsi:13 */
+	chosen {
+		zephyr,sram = &dram0;                     /* in zephyr/boards/qemu/common/qemu_x86.dtsi:44 */
+		zephyr,flash = &flash0;                   /* in zephyr/boards/qemu/common/qemu_x86.dtsi:45 */
+		zephyr,console = &uart0;                  /* in zephyr/boards/qemu/common/qemu_x86.dtsi:46 */
+		zephyr,bt-hci = &bt_hci_uart;             /* in zephyr/boards/qemu/common/qemu_x86.dtsi:47 */
+		zephyr,shell-uart = &uart0;               /* in zephyr/boards/qemu/common/qemu_x86.dtsi:48 */
+		zephyr,uart-pipe = &uart1;                /* in zephyr/boards/qemu/common/qemu_x86.dtsi:49 */
+		zephyr,bt-mon-uart = &uart1;              /* in zephyr/boards/qemu/common/qemu_x86.dtsi:50 */
+		zephyr,code-partition = &slot0_partition; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:51 */
+		zephyr,flash-controller = &sim_flash;     /* in zephyr/boards/qemu/common/qemu_x86.dtsi:52 */
+		zephyr,ieee802154 = &ieee802154;          /* in zephyr/boards/qemu/common/qemu_x86.dtsi:53 */
+		zephyr,canbus = &can0;                    /* in zephyr/boards/qemu/common/qemu_x86.dtsi:54 */
+		zephyr,display = &ramfb0;                 /* in zephyr/boards/qemu/common/qemu_x86.dtsi:55 */
+		zephyr,touch = &input0;                   /* in zephyr/boards/qemu/common/qemu_x86.dtsi:56 */
+	};
+
+	/* node '/aliases' defined in zephyr/dts/common/skeleton.dtsi:15 */
+	aliases {
+		uart-0 = &uart0;     /* in zephyr/boards/qemu/common/qemu_x86.dtsi:36 */
+		uart-1 = &uart1;     /* in zephyr/boards/qemu/common/qemu_x86.dtsi:37 */
+		eeprom-0 = &eeprom0; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:38 */
+		eeprom-1 = &eeprom1; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:39 */
+		rtc = &rtc;          /* in zephyr/boards/qemu/common/qemu_x86.dtsi:40 */
+	};
+
+	/* node '/cpus' defined in zephyr/dts/x86/intel/atom.dtsi:11 */
+	cpus {
+		#address-cells = < 0x1 >;           /* in zephyr/dts/x86/intel/atom.dtsi:12 */
+		#size-cells = < 0x0 >;              /* in zephyr/dts/x86/intel/atom.dtsi:13 */
+		timebase-frequency = < 0x17d7840 >; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:32 */
+
+		/* node '/cpus/cpu@0' defined in zephyr/dts/x86/intel/atom.dtsi:15 */
+		cpu: cpu@0 {
+			reg = < 0x0 >;                /* in zephyr/dts/x86/intel/atom.dtsi:16 */
+			device_type = "cpu";          /* in zephyr/dts/x86/intel/atom.dtsi:17 */
+			d-cache-line-size = < 0x40 >; /* in zephyr/dts/x86/intel/atom.dtsi:18 */
+			compatible = "intel,x86";     /* in zephyr/boards/qemu/common/qemu_x86.dtsi:233 */
+		};
+	};
+
+	/* node '/soc' defined in zephyr/dts/x86/intel/atom.dtsi:22 */
+	soc {
+		compatible = "simple-bus"; /* in zephyr/dts/x86/intel/atom.dtsi:23 */
+		ranges;                    /* in zephyr/dts/x86/intel/atom.dtsi:24 */
+		#address-cells = < 0x1 >;  /* in zephyr/dts/x86/intel/atom.dtsi:25 */
+		#size-cells = < 0x1 >;     /* in zephyr/dts/x86/intel/atom.dtsi:26 */
+
+		/* node '/soc/mfd@70' defined in zephyr/dts/x86/intel/atom.dtsi:28 */
+		mfd: mfd@70 {
+			compatible = "motorola,mc146818-mfd";          /* in zephyr/dts/x86/intel/atom.dtsi:29 */
+			reg = < 0x70 0x1 0x71 0x1 0x72 0x1 0x73 0x1 >; /* in zephyr/dts/x86/intel/atom.dtsi:30 */
+			status = "okay";                               /* in zephyr/dts/x86/intel/atom.dtsi:32 */
+
+			/* node '/soc/mfd@70/rtc' defined in zephyr/dts/x86/intel/atom.dtsi:34 */
+			rtc: counter: rtc {
+				compatible = "motorola,mc146818"; /* in zephyr/dts/x86/intel/atom.dtsi:35 */
+				interrupts = < 0x8 0x100 0x3 >;   /* in zephyr/dts/x86/intel/atom.dtsi:36 */
+				interrupt-parent = < &intc >;     /* in zephyr/dts/x86/intel/atom.dtsi:37 */
+				alarms-count = < 0x1 >;           /* in zephyr/dts/x86/intel/atom.dtsi:38 */
+				status = "okay";                  /* in zephyr/dts/x86/intel/atom.dtsi:40 */
+			};
+		};
+
+		/* node '/soc/uart@2f8' defined in zephyr/dts/x86/intel/atom.dtsi:44 */
+		uart1: uart@2f8 {
+			compatible = "ns16550";         /* in zephyr/dts/x86/intel/atom.dtsi:45 */
+			reg = < 0x2f8 0x100 >;          /* in zephyr/dts/x86/intel/atom.dtsi:46 */
+			io-mapped;                      /* in zephyr/dts/x86/intel/atom.dtsi:47 */
+			clock-frequency = < 0x1c2000 >; /* in zephyr/dts/x86/intel/atom.dtsi:48 */
+			interrupts = < 0x3 0x100 0x3 >; /* in zephyr/dts/x86/intel/atom.dtsi:49 */
+			interrupt-parent = < &intc >;   /* in zephyr/dts/x86/intel/atom.dtsi:50 */
+			reg-shift = < 0x0 >;            /* in zephyr/dts/x86/intel/atom.dtsi:51 */
+			current-speed = < 0x1c200 >;    /* in zephyr/boards/qemu/common/qemu_x86.dtsi:183 */
+			status = "okay";                /* in zephyr/boards/qemu/common/qemu_x86.dtsi:184 */
+
+			/* node '/soc/uart@2f8/bt_hci_uart' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:186 */
+			bt_hci_uart: bt_hci_uart {
+				compatible = "zephyr,bt-hci-uart"; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:187 */
+				status = "okay";                   /* in zephyr/boards/qemu/common/qemu_x86.dtsi:188 */
+			};
+		};
+
+		/* node '/soc/uart@3f8' defined in zephyr/dts/x86/intel/atom.dtsi:55 */
+		uart0: uart@3f8 {
+			compatible = "ns16550";         /* in zephyr/dts/x86/intel/atom.dtsi:56 */
+			reg = < 0x3f8 0x100 >;          /* in zephyr/dts/x86/intel/atom.dtsi:57 */
+			io-mapped;                      /* in zephyr/dts/x86/intel/atom.dtsi:58 */
+			clock-frequency = < 0x1c2000 >; /* in zephyr/dts/x86/intel/atom.dtsi:59 */
+			interrupts = < 0x4 0x100 0x3 >; /* in zephyr/dts/x86/intel/atom.dtsi:60 */
+			interrupt-parent = < &intc >;   /* in zephyr/dts/x86/intel/atom.dtsi:61 */
+			reg-shift = < 0x0 >;            /* in zephyr/dts/x86/intel/atom.dtsi:62 */
+			current-speed = < 0x1c200 >;    /* in zephyr/boards/qemu/common/qemu_x86.dtsi:178 */
+			status = "okay";                /* in zephyr/boards/qemu/common/qemu_x86.dtsi:179 */
+		};
+
+		/* node '/soc/hpet@fed00000' defined in zephyr/dts/x86/intel/atom.dtsi:66 */
+		hpet: hpet@fed00000 {
+			compatible = "intel,hpet";    /* in zephyr/dts/x86/intel/atom.dtsi:67 */
+			reg = < 0xfed00000 0x400 >;   /* in zephyr/dts/x86/intel/atom.dtsi:68 */
+			interrupts = < 0x2 0x0 0x4 >; /* in zephyr/dts/x86/intel/atom.dtsi:69 */
+			interrupt-parent = < &intc >; /* in zephyr/dts/x86/intel/atom.dtsi:70 */
+			status = "okay";              /* in zephyr/boards/qemu/common/qemu_x86.dtsi:193 */
+		};
+	};
+
+	/* node '/memory@0' defined in zephyr/dts/x86/intel/atom.dtsi:76 */
+	dram0: memory@0 {
+		reg = < 0x0 0x2000000 >; /* in zephyr/dts/x86/intel/atom.dtsi:77 */
+		device_type = "memory";  /* in zephyr/dts/x86/intel/atom.dtsi:78 */
+	};
+
+	/* node '/ioapic@fec00000' defined in zephyr/dts/x86/intel/atom.dtsi:81 */
+	intc: ioapic@fec00000 {
+		compatible = "intel,ioapic"; /* in zephyr/dts/x86/intel/atom.dtsi:82 */
+		reg = < 0xfec00000 0x1000 >; /* in zephyr/dts/x86/intel/atom.dtsi:83 */
+		#address-cells = < 0x1 >;    /* in zephyr/dts/x86/intel/atom.dtsi:84 */
+		#interrupt-cells = < 0x3 >;  /* in zephyr/dts/x86/intel/atom.dtsi:85 */
+		interrupt-controller;        /* in zephyr/dts/x86/intel/atom.dtsi:86 */
+		phandle = < 0x1 >;           /* in zephyr/dts/x86/intel/atom.dtsi:37 */
+	};
+
+	/* node '/loapic@fee00000' defined in zephyr/dts/x86/intel/atom.dtsi:89 */
+	intc_loapic: loapic@fee00000 {
+		compatible = "intel,loapic"; /* in zephyr/dts/x86/intel/atom.dtsi:90 */
+		reg = < 0xfee00000 0x1000 >; /* in zephyr/dts/x86/intel/atom.dtsi:91 */
+		interrupt-controller;        /* in zephyr/dts/x86/intel/atom.dtsi:92 */
+		#interrupt-cells = < 0x3 >;  /* in zephyr/dts/x86/intel/atom.dtsi:93 */
+		#address-cells = < 0x1 >;    /* in zephyr/dts/x86/intel/atom.dtsi:94 */
+	};
+
+	/* node '/pcie0' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:59 */
+	pcie0: pcie0 {
+		compatible = "pcie-controller"; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:60 */
+		ranges;                         /* in zephyr/boards/qemu/common/qemu_x86.dtsi:61 */
+		#address-cells = < 0x1 >;       /* in zephyr/boards/qemu/common/qemu_x86.dtsi:62 */
+		#size-cells = < 0x1 >;          /* in zephyr/boards/qemu/common/qemu_x86.dtsi:63 */
+		acpi-hid = "PNP0A08";           /* in zephyr/boards/qemu/common/qemu_x86.dtsi:64 */
+
+		/* node '/pcie0/can0' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:66 */
+		can0: can0 {
+			compatible = "kvaser,pcican";    /* in zephyr/boards/qemu/common/qemu_x86.dtsi:67 */
+			vendor-id = < 0x10e8 >;          /* in zephyr/boards/qemu/common/qemu_x86.dtsi:68 */
+			device-id = < 0x8406 >;          /* in zephyr/boards/qemu/common/qemu_x86.dtsi:69 */
+			interrupts = < 0xb 0xa100 0x3 >; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:70 */
+			interrupt-parent = < &intc >;    /* in zephyr/boards/qemu/common/qemu_x86.dtsi:71 */
+			status = "okay";                 /* in zephyr/boards/qemu/common/qemu_x86.dtsi:72 */
+
+			/* node '/pcie0/can0/can-transceiver' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:74 */
+			can-transceiver {
+				max-bitrate = < 0xf4240 >; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:75 */
+			};
+		};
+
+		/* node '/pcie0/eth0' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:79 */
+		eth0: eth0 {
+			compatible = "intel,e1000";     /* in zephyr/boards/qemu/common/qemu_x86.dtsi:80 */
+			vendor-id = < 0x8086 >;         /* in zephyr/boards/qemu/common/qemu_x86.dtsi:82 */
+			device-id = < 0x100e >;         /* in zephyr/boards/qemu/common/qemu_x86.dtsi:83 */
+			interrupts = < 0xb 0x100 0x3 >; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:85 */
+			interrupt-parent = < &intc >;   /* in zephyr/boards/qemu/common/qemu_x86.dtsi:86 */
+			status = "okay";                /* in zephyr/boards/qemu/common/qemu_x86.dtsi:88 */
+		};
+
+		/* node '/pcie0/virtio-input-pci' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:91 */
+		virtio_input_pci: virtio-input-pci {
+			compatible = "virtio,pci";      /* in zephyr/boards/qemu/common/qemu_x86.dtsi:92 */
+			vendor-id = < 0x1af4 >;         /* in zephyr/boards/qemu/common/qemu_x86.dtsi:94 */
+			device-id = < 0x1052 >;         /* in zephyr/boards/qemu/common/qemu_x86.dtsi:95 */
+			interrupts = < 0xa 0x100 0x3 >; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:97 */
+			interrupt-parent = < &intc >;   /* in zephyr/boards/qemu/common/qemu_x86.dtsi:98 */
+			status = "okay";                /* in zephyr/boards/qemu/common/qemu_x86.dtsi:100 */
+
+			/* node '/pcie0/virtio-input-pci/virtio-input' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:102 */
+			input0: virtio-input {
+				compatible = "virtio,input"; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:103 */
+				display = < &ramfb0 >;       /* in zephyr/boards/qemu/common/qemu_x86.dtsi:104 */
+				status = "okay";             /* in zephyr/boards/qemu/common/qemu_x86.dtsi:105 */
+			};
+		};
+	};
+
+	/* node '/sim_flash' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:110 */
+	sim_flash: sim_flash {
+		compatible = "zephyr,sim-flash"; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:111 */
+		#address-cells = < 0x1 >;        /* in zephyr/boards/qemu/common/qemu_x86.dtsi:113 */
+		#size-cells = < 0x1 >;           /* in zephyr/boards/qemu/common/qemu_x86.dtsi:114 */
+		erase-value = < 0xff >;          /* in zephyr/boards/qemu/common/qemu_x86.dtsi:115 */
+
+		/* node '/sim_flash/flash_sim@0' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:117 */
+		flash_sim0: flash_sim@0 {
+			compatible = "soc-nv-flash";  /* in zephyr/boards/qemu/common/qemu_x86.dtsi:118 */
+			reg = < 0x0 0x100000 >;       /* in zephyr/boards/qemu/common/qemu_x86.dtsi:119 */
+			erase-block-size = < 0x400 >; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:121 */
+			write-block-size = < 0x4 >;   /* in zephyr/boards/qemu/common/qemu_x86.dtsi:122 */
+
+			/* node '/sim_flash/flash_sim@0/partitions' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:197 */
+			partitions {
+				ranges;                   /* in zephyr/boards/qemu/common/qemu_x86.dtsi:198 */
+				#address-cells = < 0x1 >; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:199 */
+				#size-cells = < 0x1 >;    /* in zephyr/boards/qemu/common/qemu_x86.dtsi:200 */
+
+				/* node '/sim_flash/flash_sim@0/partitions/partition@1000' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:206 */
+				storage_partition: partition@1000 {
+					compatible = "zephyr,mapped-partition"; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:207 */
+					reg = < 0x1000 0x10000 >;               /* in zephyr/boards/qemu/common/qemu_x86.dtsi:208 */
+					label = "storage";                      /* in zephyr/boards/qemu/common/qemu_x86.dtsi:209 */
+				};
+
+				/* node '/sim_flash/flash_sim@0/partitions/partition@11000' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:212 */
+				slot0_partition: partition@11000 {
+					compatible = "zephyr,mapped-partition"; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:213 */
+					reg = < 0x11000 0x10000 >;              /* in zephyr/boards/qemu/common/qemu_x86.dtsi:214 */
+					label = "image-0";                      /* in zephyr/boards/qemu/common/qemu_x86.dtsi:215 */
+				};
+
+				/* node '/sim_flash/flash_sim@0/partitions/partition@21000' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:218 */
+				slot1_partition: partition@21000 {
+					compatible = "zephyr,mapped-partition"; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:219 */
+					reg = < 0x21000 0x10000 >;              /* in zephyr/boards/qemu/common/qemu_x86.dtsi:220 */
+					label = "image-1";                      /* in zephyr/boards/qemu/common/qemu_x86.dtsi:221 */
+				};
+
+				/* node '/sim_flash/flash_sim@0/partitions/partition@31000' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:224 */
+				eepromemu_partition: partition@31000 {
+					compatible = "zephyr,mapped-partition"; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:225 */
+					reg = < 0x31000 0x10000 >;              /* in zephyr/boards/qemu/common/qemu_x86.dtsi:226 */
+					label = "eeprom-emu";                   /* in zephyr/boards/qemu/common/qemu_x86.dtsi:227 */
+					phandle = < 0x3 >;                      /* in zephyr/boards/qemu/common/qemu_x86.dtsi:130 */
+				};
+			};
+		};
+	};
+
+	/* node '/eeprom1' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:126 */
+	eeprom1: eeprom1 {
+		compatible = "zephyr,emu-eeprom";     /* in zephyr/boards/qemu/common/qemu_x86.dtsi:127 */
+		size = < 0x1000 >;                    /* in zephyr/boards/qemu/common/qemu_x86.dtsi:128 */
+		pagesize = < 0x2000 >;                /* in zephyr/boards/qemu/common/qemu_x86.dtsi:129 */
+		partition = < &eepromemu_partition >; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:130 */
+		rambuf;                               /* in zephyr/boards/qemu/common/qemu_x86.dtsi:131 */
+		status = "okay";                      /* in zephyr/boards/qemu/common/qemu_x86.dtsi:132 */
+	};
+
+	/* node '/eeprom0' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:135 */
+	eeprom0: eeprom0 {
+		compatible = "zephyr,sim-eeprom"; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:136 */
+		size = < 0x1000 >;                /* in zephyr/boards/qemu/common/qemu_x86.dtsi:137 */
+		status = "okay";                  /* in zephyr/boards/qemu/common/qemu_x86.dtsi:138 */
+	};
+
+	/* node '/ieee802154' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:141 */
+	ieee802154: ieee802154 {
+		compatible = "zephyr,ieee802154-uart-pipe"; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:142 */
+	};
+
+	/* node '/reserved-memory' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:145 */
+	reserved-memory {
+		ranges;                   /* in zephyr/boards/qemu/common/qemu_x86.dtsi:146 */
+		#address-cells = < 0x1 >; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:147 */
+		#size-cells = < 0x1 >;    /* in zephyr/boards/qemu/common/qemu_x86.dtsi:148 */
+
+		/* node '/reserved-memory/framebuffer@1c00000' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:150 */
+		ramfb_mem: framebuffer@1c00000 {
+			reg = < 0x1c00000 0x400000 >; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:151 */
+			no-map;                       /* in zephyr/boards/qemu/common/qemu_x86.dtsi:152 */
+			phandle = < 0x5 >;            /* in zephyr/boards/qemu/common/qemu_x86.dtsi:159 */
+		};
+	};
+
+	/* node '/ramfb' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:156 */
+	ramfb0: ramfb {
+		compatible = "qemu,ramfb";      /* in zephyr/boards/qemu/common/qemu_x86.dtsi:157 */
+		firmware = < &fwcfg0 >;         /* in zephyr/boards/qemu/common/qemu_x86.dtsi:158 */
+		memory-region = < &ramfb_mem >; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:159 */
+		width = < 0x400 >;              /* in zephyr/boards/qemu/common/qemu_x86.dtsi:160 */
+		height = < 0x300 >;             /* in zephyr/boards/qemu/common/qemu_x86.dtsi:161 */
+		status = "okay";                /* in zephyr/boards/qemu/common/qemu_x86.dtsi:162 */
+		phandle = < 0x2 >;              /* in zephyr/boards/qemu/common/qemu_x86.dtsi:104 */
+	};
+
+	/* node '/fw-cfg@510' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:165 */
+	fwcfg0: fw-cfg@510 {
+		compatible = "qemu,fw-cfg-ioport"; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:166 */
+		reg = < 0x510 0x18 >;              /* in zephyr/boards/qemu/common/qemu_x86.dtsi:167 */
+		status = "okay";                   /* in zephyr/boards/qemu/common/qemu_x86.dtsi:168 */
+		phandle = < 0x4 >;                 /* in zephyr/boards/qemu/common/qemu_x86.dtsi:158 */
+	};
+
+	/* node '/flash@500000' defined in zephyr/boards/qemu/common/qemu_x86.dtsi:171 */
+	flash0: flash@500000 {
+		compatible = "soc-nv-flash"; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:172 */
+		reg = < 0x500000 0x400000 >; /* in zephyr/boards/qemu/common/qemu_x86.dtsi:173 */
+	};
+};

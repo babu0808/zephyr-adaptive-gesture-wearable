@@ -1,0 +1,23 @@
+
+cmake_minimum_required(VERSION 3.20.0)
+
+find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
+
+project(adaptive_gesture_wearable)
+
+target_sources(app PRIVATE
+    app/src/main.c
+    app/src/ring_buffer.c
+    app/src/gesture_window.c
+
+    app/src/signal_processing.c
+    app/src/gesture_features.c
+    app/src/gesture_classifier.c
+
+    drivers/simulated_imu/simulated_imu.c
+)
+
+target_include_directories(app PRIVATE
+    app/include
+    drivers/simulated_imu
+)
