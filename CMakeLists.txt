@@ -13,6 +13,9 @@ target_sources(app PRIVATE
     app/src/signal_processing.c
     app/src/gesture_features.c
     app/src/gesture_classifier.c
+    app/src/hmi_manager.c
+    app/src/gesture_deduplicator.c
+    app/src/hmi_actions.c
 
     drivers/simulated_imu/simulated_imu.c
 )

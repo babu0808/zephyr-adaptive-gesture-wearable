@@ -3,6 +3,7 @@
 #define GESTURE_FEATURES_H
 
 #include <stdint.h>
+#include <stdbool.h>
 
 #include "imu_data.h"
 
@@ -46,6 +47,14 @@ struct gesture_features
     uint32_t movement_peak_count;
     uint32_t accel_peak_count;
     uint32_t gyro_peak_count;
+
+    /* Gesture segmentation */
+    uint32_t gesture_start_sequence;
+    uint32_t gesture_end_sequence;
+    uint32_t gesture_start_timestamp_ms;
+    uint32_t gesture_end_timestamp_ms;
+    uint32_t gesture_duration_ms;
+    bool gesture_segment_valid;
 };
 
 int gesture_extract_features(

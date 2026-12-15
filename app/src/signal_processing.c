@@ -4,9 +4,8 @@
 #include <stddef.h>
 
 #include "signal_processing.h"
+#include "gesture_config.h"
 
-#define ACCEL_ACTIVITY_THRESHOLD_MG    50.0f
-#define GYRO_ACTIVITY_THRESHOLD_MDPS   500.0f
 
 #define FILTER_WINDOW_SIZE 5U
 
@@ -181,8 +180,8 @@ features->filtered_accel_variance =
 
     /* Activity detection */
     features->is_active =
-        (max_dynamic_accel > ACCEL_ACTIVITY_THRESHOLD_MG) ||
-        (max_gyro > GYRO_ACTIVITY_THRESHOLD_MDPS);
+        (max_dynamic_accel > GESTURE_ACCEL_ENTER_THRESHOLD_MG) ||
+        (max_gyro > GESTURE_GYRO_ENTER_THRESHOLD_MDPS);
 
     return 0;
 }

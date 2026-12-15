@@ -53,3 +53,12 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Zephyr/CMake build outputs and captured logs
+/build/
+/build-host-tests/
+*.log
+
+# Editor swap files
+*.swp
+*.swo

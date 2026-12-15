@@ -1,6 +1,7 @@
 
 #include <stdio.h>
 #include "gesture_classifier.h"
+#include "gesture_config.h"
 
 static int run_test(
     const char *name,
@@ -43,6 +44,7 @@ int main(void)
     features.active_duration_ms = 200U;
     features.dominant_axis = GESTURE_AXIS_X;
     features.movement_peak_count = 1U;
+    features.gesture_segment_valid = true;
 
     failures += run_test(
         "WRIST FLICK",
@@ -57,6 +59,7 @@ int main(void)
     features.dominant_axis = GESTURE_AXIS_Z;
     features.z_direction = GESTURE_DIRECTION_POSITIVE;
     features.movement_peak_count = 1U;
+    features.gesture_segment_valid = true;
 
     failures += run_test(
         "CLOCKWISE",
@@ -77,6 +80,7 @@ int main(void)
     features = (struct gesture_features){0};
     features.peak_dynamic_accel = 300.0f;
     features.accel_peak_count = 2U;
+    features.gesture_segment_valid = true;
     
     failures += run_test(
         "DOUBLE MOVEMENT",
@@ -89,6 +93,46 @@ int main(void)
 
     failures += run_test(
         "NO GESTURE",
+        features,
+        GESTURE_NONE
+    );
+
+    /* Test 6: Exact gyro threshold is accepted */
+    features = (struct gesture_features){0};
+    features.peak_gyro_magnitude = GESTURE_MIN_GYRO_PEAK_MDPS;
+    features.active_duration_ms = GESTURE_FLICK_MAX_DURATION_MS;
+    features.dominant_axis = GESTURE_AXIS_X;
+    features.gesture_segment_valid = true;
+
+    failures += run_test(
+        "GYRO THRESHOLD BOUNDARY",
+        features,
+        GESTURE_WRIST_FLICK
+    );
+
+    /* Test 7: Ambiguous Z direction is rejected */
+    features = (struct gesture_features){0};
+    features.peak_gyro_magnitude = 12000.0f;
+    features.active_duration_ms = 600U;
+    features.dominant_axis = GESTURE_AXIS_Z;
+    features.z_direction = GESTURE_DIRECTION_NONE;
+    features.gesture_segment_valid = true;
+
+    failures += run_test(
+        "AMBIGUOUS Z DIRECTION",
+        features,
+        GESTURE_NONE
+    );
+
+    /* Test 8: Invalid segment is rejected */
+    features = (struct gesture_features){0};
+    features.peak_gyro_magnitude = 12000.0f;
+    features.active_duration_ms = 200U;
+    features.dominant_axis = GESTURE_AXIS_X;
+    features.gesture_segment_valid = false;
+
+    failures += run_test(
+        "INVALID SEGMENT",
         features,
         GESTURE_NONE
     );
